@@ -1,6 +1,8 @@
 #! /usr/bin/env zsh
 # ~/.zshrc
 
+ANTIGEN_LOG="$HOME/.local/log/antigen.log"
+
 source /usr/share/zsh/share/antigen.zsh
 source $HOME/.antigen/custom/colors
 
@@ -42,10 +44,11 @@ function prompt_color() {
 }
 
 setopt PROMPT_SUBST
+unsetopt BEEP
 
 # PROMPT='>'
 PROMPT='%{$fg_bold[$(prompt_color)]%}>%{$reset_color%} '
-RPROMPT='%~$(prompt_git_info)'
+RPROMPT='%~'
 
 
 antigen bundle zsh-users/zsh-syntax-highlighting
@@ -63,12 +66,16 @@ alias "yi"="yi --frontend vty --keymap vim"
 alias "ls"="ls --color=always -F"
 alias "svim"="ssh-agent -- vim -c '!ssh-add'"
 
-export GOROOT="$HOME/go"
+export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"
 export GOPATH="$HOME/go"
-export PATH="$PATH:$HOME/bin:$HOME/.local/bin:$HOME/.gem/ruby/2.4.0/bin:$HOME/.bin:$HOME/opt/ARMCompiler6.8/bin:$GOROOT/bin"
+export PATH="$PATH:$HOME/bin:$HOME/.local/bin:$HOME/.gem/ruby/2.4.0/bin:$HOME/.bin:$HOME/opt/ARMCompiler6.8/bin:$GOPATH/bin:$JAVA_HOME/bin"
 # export MONITOR=$(xrandr -q | grep primary | cut -d " " -f 1)
 export LC_COLLATE="C"
 export LC_ALL=en_US.UTF-8
 export ECLIPSE_HOME="$HOME/.eclipse/org.eclipse.platform_4.7.0_155965261_linux_gtk_x86_64"
+export ODIN_ROOT="/mnt/e/Projects/Odin/src/"
+export ANDROID_HOME="~/.local/etc/android-sdk"
+export ADB="$ANDROID_HOME/windows/platform-tools/adb.exe"
+export HACKMUD="/mnt/c/Users/me/AppData/Roaming/hackmud/tyler/scripts"
 
 antigen apply
