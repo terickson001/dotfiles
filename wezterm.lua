@@ -26,12 +26,17 @@ end
 
 config = kanagawa(config)
 config.window_decorations = "NONE"
+config.font_locator = "ConfigDirsOnly"
+config.font_dirs = { "etc\\wezterm\\fonts\\SGR-IOSEVKATERM-REGULAR.TTC" }
 config.font = wezterm.font("Iosevka Term", { weight = "Regular" })
 config.hide_tab_bar_if_only_one_tab = true
 config.default_prog = { "wsl.exe", "--cd", "~", "--user", "tyler" }
 config.freetype_load_flags = "DEFAULT"
 config.window_close_confirmation = "NeverPrompt"
-config.window_background_opacity = 0.6
+config.window_background_opacity = 0.9
+-- config.window_background_opacity = 1.0
 config.enable_kitty_keyboard = false
+config.mux_enable_ssh_agent = false
+config.scrollback_lines = 10000
 
 return config
